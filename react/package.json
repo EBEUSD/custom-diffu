@@ -1,0 +1,15 @@
+{
+  "name": "custom-diffu-react",
+  "private": true,
+  "dependencies": {
+    "react": "^16.12.0",
+    "react-apollo": "^3.1.3",
+    "react-dom": "^16.12.0"
+  },
+  "devDependencies": {
+    "@types/react": "^16.9.31",
+    "@vtex/tsconfig": "^0.4.4",
+    "graphql": "^14.6.0",
+    "typescript": "3.9.7"
+  }
+}

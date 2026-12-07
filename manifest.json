@@ -1,0 +1,18 @@
+{
+  "vendor": "rougeb2car",
+  "name": "custom-diffu",
+  "version": "0.0.1",
+  "title": "Custom Diffu",
+  "description": "Componentes custom para el tema de Rouge",
+  "builders": {
+    "react": "3.x",
+    "store": "0.x"
+  },
+  "dependencies": {
+    "vtex.order-items": "0.x",
+    "vtex.pixel-manager": "1.x",
+    "vtex.search-graphql": "0.x",
+    "vtex.styleguide": "9.x"
+  },
+  "$schema": "https://raw.githubusercontent.com/vtex/node-vtex-api/master/gen/manifest.schema"
+}

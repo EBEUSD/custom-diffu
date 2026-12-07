@@ -1,0 +1,29 @@
+query productoShort($coleccion: String) {
+  products(collection: $coleccion, from: 0, to: 0)
+    @context(provider: "vtex.search-graphql") {
+    productId
+    productName
+    productReference
+    brand
+    categories
+    linkText
+    items {
+      itemId
+      name
+      measurementUnit
+      unitMultiplier
+      images {
+        imageUrl
+      }
+      sellers {
+        sellerId
+        sellerName
+        commertialOffer {
+          Price
+          ListPrice
+          AvailableQuantity
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,300 @@
+.carrusel {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.encabezado {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 0 16px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #2b2b2b;
+}
+
+.subtitulo {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: #757575;
+}
+
+.contenedor {
+  position: relative;
+  padding: 0 48px;
+}
+
+.pista {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.pista::-webkit-scrollbar {
+  display: none;
+}
+
+.tarjeta {
+  flex: 0 0 calc((100% - 64px) / 5);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tarjeta:first-child {
+  margin-left: auto;
+}
+
+.tarjeta:last-child {
+  margin-right: auto;
+}
+
+.video {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: #000;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.miniatura {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.icono {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  transition: transform 160ms ease-out;
+}
+
+.play:active .icono {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+.play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
+.iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pie {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 10px;
+  gap: 10px;
+}
+
+.agregar {
+  margin-top: auto;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #000;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, transform 120ms ease-out;
+}
+
+.agregar:active {
+  transform: scale(0.97);
+}
+
+.agregar:disabled {
+  cursor: default;
+  background: #4d4d4d;
+}
+
+.agregar:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.producto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #2b2b2b;
+  text-decoration: none;
+}
+
+.imagenProducto {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.datos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.nombre {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.precios {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.precio {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lista {
+  font-size: 12px;
+  color: #9e9e9e;
+}
+
+.sinStock {
+  font-size: 13px;
+  color: #9e9e9e;
+}
+
+.esqueleto {
+  height: 76px;
+  margin: 10px;
+  border-radius: 8px;
+  background: #f0f0f0;
+}
+
+.flecha {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #2b2b2b;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: opacity 160ms ease-out;
+}
+
+.flecha:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.anterior {
+  left: 4px;
+}
+
+.siguiente {
+  right: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .agregar:hover:enabled {
+    background: #333;
+  }
+
+  .play:hover .icono {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+@media (max-width: 1024px) {
+  .tarjeta {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}
+
+@media (max-width: 640px) {
+  .carrusel {
+    padding: 24px 0;
+  }
+
+  .titulo {
+    font-size: 24px;
+  }
+
+  .subtitulo {
+    font-size: 14px;
+  }
+
+  .contenedor {
+    padding: 0 16px;
+  }
+
+  .pista {
+    gap: 12px;
+  }
+
+  .tarjeta {
+    flex-basis: 62%;
+  }
+
+  .flecha {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icono,
+  .flecha,
+  .agregar {
+    transition: none;
+  }
+}
